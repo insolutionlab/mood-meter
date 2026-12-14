@@ -46,7 +46,7 @@ const 영역=[
 ["격분한","Enraged"],["공황에 빠진","Panicked"],["스트레스 받는","Stressed"],["초조한","Jittery"],["충격받은","Shocked"],
 ["격노한","Livid"],["몹시 화가 난","Furious"],["좌절한","Frustrated"],["신경이 날카로운","Tense"],["망연자실한","Stunned"],
 ["화가 치밀어 오른","Fuming"],["겁먹은","Frightened"],["화난","Angry"],["초조한","Nervous"],["안절부절못하는","Restless"],
-["불안한","Anxious"],["우려하는","Apprehensive"],["근심하는","Worried"],["짜증나는","Irritated"],["거슬리는","Annoyed"],
+["불안한","Anxious"],["우려하는","Apprehensive"],["근심하는","Worried"],["짜증 나는","Irritated"],["거슬리는","Annoyed"],
 ["불쾌한","Repulsed"],["골치 아픈","Troubled"],["염려하는","Concerned"],["마음이 불편한","Uneasy"],["언짢은","Peeved"]]},
 {이름:"노랑",색:["#fbe97a","#fada49","#fbd24a","#fbc349","#faba31"],글:"dk",단어:[
 ["놀란","Surprised"],["긍정적인","Upbeat"],["흥겨운","Festive"],["아주 신나는","Exhilarated"],["황홀한","Ecstatic"],
@@ -73,7 +73,7 @@ const 칸들=[];
 g.innerHTML=칸들.map((t,n)=>{const a=영역[t.a],w=a.단어[t.i];return `<button class="c ${a.글}" data-n="${n}" style="background:${a.색[t.i%5]};grid-row:${t.r};grid-column:${t.col}"><span class="k">${w[0]}</span><span class="e">${w[1]}</span></button>`}).join("");
 g.addEventListener("click",e=>{const b=e.target.closest(".c");if(b)열기(+b.dataset.n)});
 /* 팝업 문장은 Do 가 씀(2026-12-14 소민님 「이 문장은 do가 쓰게 해」) · 모든 낱말에 같은 문장 */
-const 팝업글=["이 감정 표현을 선택한 이유는 무엇이며, 어떤 일이나 생각이 지금의 마음으로 이어졌나요?", "예일대 감정지능센터 마크 브래킷 교수의 연구에 따르면, 감정은 우리의 생각과 판단, 의사결정에 직접적인 영향을 미칩니다. 감정에 이름을 붙이면 편도체 활동이 줄었다는 연구처럼, 기분을 정확히 부르면 감정을 이해하고 조절의 힌트를 얻을 수 있습니다. 특히 그 감정이 어디에서 왔는지 원인을 함께 이해하면, 내 마음의 흐름을 파악해 상황에 맞는 더 나은 행동을 선택할 수 있습니다."];
+const 팝업글=["이 감정 표현을 선택한 이유는 무엇이며, 어떤 일이나 생각이 지금의 마음으로 이어졌나요?", "예일대 감정지능센터 마크 브래킷 교수의 연구에 따르면, 감정은 우리의 생각과 판단, 의사결정에 직접적인 영향을 미칩니다. 감정에 이름을 붙이면 편도체 활동이 줄었다는 연구처럼, 기분을 정확히 부르면 감정을 이해하는 힘이 커지고 조절의 힌트를 얻을 수 있으며, 특히 그 감정이 어디에서 왔는지 원인을 함께 이해하면 내 마음의 흐름을 파악해 상황에 맞는 더 나은 행동을 선택할 수 있습니다."];
 document.getElementById("vt").innerHTML=팝업글.map(x=>`<p>${x}</p>`).join("");
 let 타이머=0;
 function 표시(n){g.querySelectorAll(".c.on").forEach(b=>b.classList.remove("on"));const b=g.querySelector(`.c[data-n="${n}"]`);if(b){void b.offsetWidth;b.classList.add("on")}}
