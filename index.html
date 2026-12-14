@@ -13,16 +13,33 @@ header h1{margin:0;font-size:19px}
 .c.dk{color:#2a2100}.c.lt{text-shadow:0 1px 2px #0006}
 .hx{grid-column:2;display:flex;justify-content:space-around;font-size:11px;color:#555}
 @media(min-width:700px){.c{min-height:64px;padding:6px 3px;word-break:keep-all}.c .k{font-size:14px}.c .e{display:block}.g{gap:4px}.vy,.hx{font-size:13px}}
-#v{display:none;position:fixed;inset:0;z-index:5;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:20px}
-#v.dk{color:#2a2100}
-#v strong{font-size:44px;line-height:1.2}#v em{font-style:normal;font-size:20px;margin:8px 0 28px;opacity:.9}
-#v button{font-size:16px;padding:10px 16px;border-radius:8px;border:0;background:#fff;color:#111}
+.q{max-width:1100px;margin:10px auto 0;padding:12px 14px;background:#fff;border-left:5px solid #f58220;border-radius:6px;font-size:15px;line-height:1.55;font-weight:600;color:#1f3a5f;word-break:keep-all}
+.q b{color:#f58220;margin-right:4px}
+.c{position:relative}
+.c.on{z-index:3}
+.c.on::after{content:"";position:absolute;inset:-7px -5px;border:4px solid #f58220;border-radius:50%;pointer-events:none;animation:원 .35s ease-out}
+@keyframes 원{from{transform:scale(1.6);opacity:0}to{transform:scale(1);opacity:1}}
+#v{display:none;position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:5;width:min(320px,calc(100% - 24px));background:#fff;border-radius:10px;padding:14px 34px 12px 14px;box-shadow:0 6px 20px #0004;border-top:4px solid #f58220;animation:뜸 .25s ease-out}
+@keyframes 뜸{from{opacity:0;margin-bottom:-10px}to{opacity:1;margin-bottom:0}}
+#v p{margin:0 0 6px;font-size:13px;line-height:1.55;color:#333;word-break:keep-all}
+#v p:last-child{margin:0}
+#v p:first-child{font-weight:700;color:#1f3a5f}
+#v .x{position:absolute;top:4px;right:4px;width:28px;height:28px;border:0;background:none;font-size:20px;line-height:28px;color:#666;cursor:pointer;padding:0}
+@media(min-width:700px){.q{font-size:18px}}
+.gd{max-width:1100px;margin:6px auto 0;padding:0 8px}
+.gt{width:100%;display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border:0;border-radius:8px;background:#1f3a5f;color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.gt span{font-size:14px;font-weight:400}
+.gb{background:#fff;border-radius:0 0 8px 8px;padding:6px 16px 14px;margin-top:-4px}
+.gb h3{font-size:15px;color:#1f3a5f;margin:14px 0 6px;padding-left:8px;border-left:4px solid #f58220}
+.gb p{margin:0 0 6px;font-size:14px;line-height:1.65;color:#333;word-break:keep-all}
 footer{text-align:center;font-size:13px;color:#555;padding:14px 12px 24px}
 </style></head><body>
 <header><h1>무드미터 MOOD METER</h1></header>
+<div class="q"><b>Q.</b>지금의 기분(감정 상태)을 표현하는 단어를 선택하고, 선택한 이유(그 감정을 느끼게 한 사건이나 특정한 이유)를 생각해봅시다.</div>
 <div class="wrap"><div class="vy"><span>활력 높음</span><span>활력 낮음</span></div><div class="g" id="g"></div><div class="hx"><span>쾌적함 낮음</span><span>쾌적함 높음</span></div></div>
+<section class="gd"><button class="gt" id="gt" aria-expanded="false" onclick="접기()">무드미터 활용 <span id="ga">펴기 ▾</span></button><div class="gb" id="gb" hidden><h3>무드미터 읽는 방법</h3><p>무드미터는 매일 느끼는 감정을 인식하고 세분화하여 알아차리도록 돕는 도구입니다. 가로축은 쾌적함의 정도를, 세로축은 활력의 정도를 나타냅니다.</p><p>빨강 · 쾌적함은 낮고 활력은 높은 상태로, 초조하거나 짜증이 나거나 화가 나는 기분입니다.</p><p>노랑 · 쾌적함과 활력이 모두 높은 상태로, 기쁘고 행복하고 신나는 기분입니다.</p><p>파랑 · 쾌적함과 활력이 모두 낮은 상태로, 무관심하거나 슬프거나 우울한 기분입니다.</p><p>초록 · 쾌적함은 높고 활력은 낮은 상태로, 평온하고 차분하며 부드러운 미소가 지어지는 기분입니다.</p><h3>감정 선택과 원인 찾기</h3><p>눈이 가는 색상을 고른 뒤 지금 마음에 가장 가까운 단어를 선택합니다. 기분을 짜증으로만 뭉뚱그리지 않고 서운함, 불안함, 당황스러움처럼 구체적인 이름으로 알아차리면 상태를 더 선명하게 파악할 수 있습니다.</p><p>이어서 왜 이런 기분이 들었는지 묻고 방금 일어난 일과 일정을 되돌아보며 원인을 찾습니다. 감정의 원인을 파악하면 자신을 더 객관적으로 보게 되며 해결 방법도 찾을 수 있습니다.</p><h3>감정 과학자의 태도</h3><p>나쁜 감정이나 필요 없는 감정은 없습니다. 불안은 불확실성에서 오고 두려움은 위험을 느낄 때 나타나는 반응처럼, 감정은 저마다 다른 경험에서 옵니다.</p><p>감정이 옳은지 그른지 따지는 감정 심판자가 아니라, 호기심을 갖고 경청하며 배우려는 감정 과학자의 태도로 마음을 관찰합니다. 판단 대신 관찰에 집중하면 감정과 원인, 결과를 연결하여 더 잘 이해할 수 있습니다.</p><h3>일상 속 꾸준한 활용</h3><p>아침에 일어났을 때, 일하는 중간, 저녁에 잠들기 전에 잠시 멈추어 감정 상태와 이유를 점검합니다.</p><p>꾸준히 기록하면 언제 불안하고 힘든지, 무엇이 마음을 행복하게 하는지 자신의 패턴을 파악할 수 있습니다. 쌓인 관찰 기록은 자신을 유지하는 소중한 데이터가 되며, 타인의 감정을 이해하는 데도 도움이 됩니다.</p></div></section>
 <footer>출처: 감정의 발견, Marc Brackett</footer>
-<div id="v"><strong id="vw"></strong><em id="ve"></em><button onclick="닫기()">다시 고르기</button></div>
+<div id="v" role="dialog"><button class="x" aria-label="닫기" onclick="닫기()">×</button><div id="vt"></div></div>
 <script>
 const 영역=[
 {이름:"빨강",색:["#942e2c","#c8372f","#e55d31","#fb6d32","#fc8f30"],글:"",단어:[
@@ -55,12 +72,18 @@ const 칸들=[];
 [[0,1],[2,3]].forEach(([왼,오],반)=>{for(let 줄=0;줄<5;줄++){[왼,오].forEach((a,옆)=>{for(let 열=0;열<5;열++){const i=줄*5+열;칸들.push({a,i,r:반*6+줄+1,col:옆*6+열+1})}})}});
 g.innerHTML=칸들.map((t,n)=>{const a=영역[t.a],w=a.단어[t.i];return `<button class="c ${a.글}" data-n="${n}" style="background:${a.색[t.i%5]};grid-row:${t.r};grid-column:${t.col}"><span class="k">${w[0]}</span><span class="e">${w[1]}</span></button>`}).join("");
 g.addEventListener("click",e=>{const b=e.target.closest(".c");if(b)열기(+b.dataset.n)});
-function 보이기(n){const t=칸들[n],a=영역[t.a],w=a.단어[t.i];v.className=a.글==="dk"?"dk":"";v.style.background=a.색[t.i%5];vw.textContent=w[0];ve.textContent=w[1];v.style.display="flex"}
-function 숨기기(){v.style.display="none"}
+/* 팝업 문장은 Do 가 씀(2026-12-14 소민님 「이 문장은 do가 쓰게 해」) · 모든 낱말에 같은 문장 */
+const 팝업글=["이 감정 표현을 선택한 이유는 무엇이며, 어떤 일이나 생각이 지금의 마음으로 이어졌나요?", "예일대 감정지능센터 마크 브래킷 교수의 연구에 따르면, 감정은 우리의 생각과 판단, 의사결정에 직접적인 영향을 미칩니다. 감정에 이름을 붙이면 편도체 활동이 줄었다는 연구처럼, 기분을 정확히 부르면 감정을 이해하고 조절의 힌트를 얻을 수 있습니다. 특히 그 감정이 어디에서 왔는지 원인을 함께 이해하면, 내 마음의 흐름을 파악해 상황에 맞는 더 나은 행동을 선택할 수 있습니다."];
+document.getElementById("vt").innerHTML=팝업글.map(x=>`<p>${x}</p>`).join("");
+let 타이머=0;
+function 표시(n){g.querySelectorAll(".c.on").forEach(b=>b.classList.remove("on"));const b=g.querySelector(`.c[data-n="${n}"]`);if(b){void b.offsetWidth;b.classList.add("on")}}
+function 보이기(n,늦게){표시(n);clearTimeout(타이머);타이머=setTimeout(()=>{v.style.display="block"},늦게?600:0)}
+function 숨기기(){clearTimeout(타이머);v.style.display="none"}
 /* 키워드를 열 때 방문 기록을 한 칸 쌓아, 휴대폰 뒤로 가기가 창을 닫지 않고 격자로 돌아오게 합니다(사진 고르기와 같은 방식). */
 function 닫기(){if(history.state&&history.state.칸!=null)history.back();else 숨기기()}
 let 지킴=false;function 목록칸(){if(!지킴){history.pushState({목록:1},"");지킴=true}}
 addEventListener("pointerdown",()=>{if(!history.state)지킴=false;목록칸()});
-function 열기(n){목록칸();보이기(n);history.pushState({칸:n},"")}
+function 열기(n){목록칸();보이기(n,1);history.pushState({칸:n},"")}
 addEventListener("popstate",e=>{const t=e.state||{};if(t.칸!=null)보이기(t.칸);else{숨기기();if(!t.목록){지킴=false;목록칸()}}});
+function 접기(){const o=gb.hidden;gb.hidden=!o;gt.setAttribute("aria-expanded",o);ga.textContent=o?"접기 ▴":"펴기 ▾"}
 </script></body></html>
