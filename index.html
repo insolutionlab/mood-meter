@@ -1,0 +1,104 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>무드미터 · 오늘 내 감정 고르기</title><style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;background:#f4f2ee;color:#222;word-break:keep-all}
+header{position:sticky;top:0;background:#1f3a5f;color:#fff;padding:14px 16px;z-index:2}
+header h1{margin:0;font-size:19px}header p{margin:4px 0 0;font-size:14px;opacity:.9;line-height:1.45}
+main{max-width:720px;margin:0 auto;padding:12px}
+.scr{display:none}.scr.on{display:block}
+/* 첫 화면 · 컬러 넷 */
+.meter{display:grid;grid-template-columns:22px 1fr 1fr;grid-template-rows:1fr 1fr 22px;gap:8px}
+.ax{font-size:12px;color:#555;display:flex;align-items:center;justify-content:center}
+.ax.y{writing-mode:vertical-rl;transform:rotate(180deg)}
+.q{border:0;border-radius:12px;padding:14px 12px;text-align:center;cursor:pointer;min-height:150px;color:#fff;box-shadow:0 1px 4px #0002;font:inherit}
+.q b{display:block;font-size:24px}.q span{font-size:13.5px;line-height:1.45;display:block}
+.q.yel{color:#2a2100}
+/* 둘째 화면 · 작은 네모 */
+.top{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.top h2{margin:0;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.c{border:0;border-radius:6px;padding:6px 2px;min-height:64px;cursor:pointer;color:#fff;font:inherit;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.c .k{font-size:13px;font-weight:600;line-height:1.25}.c .e{font-size:10px;opacity:.9;margin-top:2px}
+.c.dk{color:#2a2100}.c.lt{text-shadow:0 1px 2px #0005}
+.axes{display:flex;justify-content:space-between;font-size:12px;color:#555;margin:6px 2px 0}
+.vax{font-size:12px;color:#555;margin:0 2px 6px}
+.btn{font:inherit;font-size:15px;padding:10px 16px;border-radius:8px;border:1px solid #1f3a5f;background:#fff;color:#1f3a5f;cursor:pointer}
+.btn.main{background:#1f3a5f;color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+/* 셋째 화면 · 고른 감정 */
+.pick{border-radius:14px;padding:22px 16px;text-align:center;color:#fff;box-shadow:0 1px 6px #0003}
+.pick.dk{color:#2a2100}
+.pick small{display:block;font-size:14px;opacity:.9}.pick strong{display:block;font-size:34px;margin:6px 0 2px}.pick em{font-style:normal;font-size:16px;opacity:.9}
+footer{text-align:center;font-size:13px;color:#555;padding:18px 12px 28px}
+</style></head><body>
+<header><h1>무드미터 MOOD METER</h1></header>
+<main>
+<section class="scr on" id="s1">
+<div class="meter">
+<div class="ax y">활력 높음</div>
+<button class="q" data-q="0" style="background:#d9452f"><b>빨강</b></button>
+<button class="q yel" data-q="1" style="background:#f9cf45"><b>노랑</b></button>
+<div class="ax y">활력 낮음</div>
+<button class="q" data-q="2" style="background:#2f5fc0"><b>파랑</b></button>
+<button class="q" data-q="3" style="background:#4ba52c"><b>초록</b></button>
+<div></div><div class="ax">쾌적함 낮음</div><div class="ax">쾌적함 높음</div>
+</div>
+</section>
+<section class="scr" id="s2">
+<div class="top"><h2 id="qn"></h2></div>
+<div class="vax">↑ 활력 높음</div>
+<div class="grid" id="grid"></div>
+<div class="axes"><span>↓ 활력 낮음</span><span>쾌적함 높음 →</span></div>
+<div class="row"><button class="btn" onclick="history.back()">컬러 다시 고르기</button></div>
+</section>
+<section class="scr" id="s3">
+<div class="pick" id="pk"><small id="pq"></small><strong id="pw"></strong><em id="pe"></em></div>
+<div class="row"><button class="btn" onclick="history.back()">다른 네모 고르기</button><button class="btn main" onclick="처음()">처음부터</button></div>
+</section>
+</main>
+<footer>출처: 감정의 발견, Marc Brackett</footer>
+<script>
+/* 단어와 칸 색은 첨부 「MOOD METER 무드미터」 격자 그대로입니다. 줄은 위(활력 높음)에서 아래로, 칸은 왼쪽(쾌적함 낮음)에서 오른쪽으로. */
+const 영역=[
+{이름:"빨강",색:["#942e2c","#c8372f","#e55d31","#fb6d32","#fc8f30"],글:"",단어:[
+["격분한","Enraged"],["공황에 빠진","Panicked"],["스트레스 받는","Stressed"],["초조한","Jittery"],["충격받은","Shocked"],
+["격노한","Livid"],["몹시 화가 난","Furious"],["좌절한","Frustrated"],["신경이 날카로운","Tense"],["망연자실한","Stunned"],
+["화가 치밀어 오른","Fuming"],["겁먹은","Frightened"],["화난","Angry"],["초조한","Nervous"],["안절부절못하는","Restless"],
+["불안한","Anxious"],["우려하는","Apprehensive"],["근심하는","Worried"],["짜증나는","Irritated"],["거슬리는","Annoyed"],
+["불쾌한","Repulsed"],["골치 아픈","Troubled"],["염려하는","Concerned"],["마음이 불편한","Uneasy"],["언짢은","Peeved"]]},
+{이름:"노랑",색:["#fbe97a","#fada49","#fbd24a","#fbc349","#faba31"],글:"dk",단어:[
+["놀란","Surprised"],["긍정적인","Upbeat"],["흥겨운","Festive"],["아주 신나는","Exhilarated"],["황홀한","Ecstatic"],
+["들뜬","Hyper"],["쾌활한","Cheerful"],["동기 부여된","Motivated"],["영감을 받은","Inspired"],["의기양양한","Elated"],
+["기운이 넘치는","Energized"],["활발한","Lively"],["흥분한","Excited"],["낙관적인","Optimistic"],["열광하는","Enthusiastic"],
+["만족스러운","Pleased"],["집중하는","Focused"],["행복한","Happy"],["자랑스러운","Proud"],["짜릿한","Thrilled"],
+["유쾌한","Pleasant"],["기쁜","Joyful"],["희망찬","Hopeful"],["재미있는","Playful"],["더없이 행복한","Blissful"]]},
+{이름:"파랑",색:["#2d3192","#2f37a8","#2d5fc5","#2e88e7","#29b4f2"],글:"",단어:[
+["역겨운","Disgusted"],["침울한","Glum"],["실망스러운","Disappointed"],["의욕 없는","Down"],["냉담한","Apathetic"],
+["비관적인","Pessimistic"],["시무룩한","Morose"],["낙담한","Discouraged"],["슬픈","Sad"],["지루한","Bored"],
+["소외된","Alienated"],["비참한","Miserable"],["쓸쓸한","Lonely"],["기죽은","Disheartened"],["피곤한","Tired"],
+["의기소침한","Despondent"],["우울한","Depressed"],["뚱한","Sullen"],["기진맥진한","Exhausted"],["지친","Fatigued"],
+["절망한","Despairing"],["가망 없는","Hopeless"],["고독한","Desolate"],["소모된","Spent"],["진이 빠진","Drained"]]},
+{이름:"초록",색:["#aad931","#8dc830","#76ba2d","#22b031","#249a2e"],글:"lt",단어:[
+["속 편한","At Ease"],["태평한","Easygoing"],["자족하는","Content"],["다정한","Loving"],["충만한","Fulfilled"],
+["평온한","Calm"],["안전한","Secure"],["만족스러운","Satisfied"],["감사하는","Grateful"],["감동적인","Touched"],
+["여유로운","Relaxed"],["차분한","Chill"],["편안한","Restful"],["축복받은","Blessed"],["안정적인","Balanced"],
+["한가로운","Mellow"],["생각에 잠긴","Thoughtful"],["평화로운","Peaceful"],["편한","Comfortable"],["근심 걱정 없는","Carefree"],
+["나른한","Sleepy"],["흐뭇한","Complacent"],["고요한","Tranquil"],["안락한","Cozy"],["안온한","Serene"]]}];
+const $=id=>document.getElementById(id);
+function 보이기(t){
+  ["s1","s2","s3"].forEach((s,i)=>$(s).classList.toggle("on",i===t.단계));
+  if(t.단계>=1){const a=영역[t.영역];$("qn").textContent=a.이름+" 영역";
+    $("grid").innerHTML=a.단어.map((w,i)=>`<button class="c ${a.글}" data-i="${i}" style="background:${a.색[i%5]}"><span class="k">${w[0]}</span><span class="e">${w[1]}</span></button>`).join("")}
+  if(t.단계===2){const a=영역[t.영역],w=a.단어[t.칸];
+    $("pk").className="pick "+(a.글==="dk"?"dk":"");$("pk").style.background=a.색[t.칸%5];
+    $("pq").textContent=a.이름+" 영역";$("pw").textContent=w[0];$("pe").textContent=w[1]}
+  scrollTo(0,0)}
+/* 화면을 넘길 때 방문 기록을 한 칸씩 쌓아, 휴대폰 뒤로 가기가 창을 닫지 않고 앞 화면으로 돌아오게 합니다. */
+let 지금={단계:0};
+function 가기(t){지금=t;history.pushState(t,"");보이기(t)}
+function 처음(){const n=지금.단계;if(n>0)history.go(-n);else 보이기({단계:0})}
+history.replaceState({단계:0},"");
+addEventListener("popstate",e=>{지금=e.state||{단계:0};보이기(지금)});
+document.querySelectorAll(".q").forEach(b=>b.onclick=()=>가기({단계:1,영역:+b.dataset.q}));
+$("grid").addEventListener("click",e=>{const b=e.target.closest(".c");if(b)가기({단계:2,영역:지금.영역,칸:+b.dataset.i})});
+</script></body></html>
